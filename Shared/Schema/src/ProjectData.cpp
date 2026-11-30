@@ -42,7 +42,7 @@ ProjectData ProjectData::fromJson(const QJsonObject &obj)
 }
 
 namespace {
-// 版数として有効か：0 以上、現行版以下の整数（小数・巨大値は不可）。
+// バージョンとして有効か：0 以上、現行バージョン以下の整数（小数・巨大値は不可）。
 bool isValidVersionValue(const QJsonValue &v)
 {
     if (!v.isDouble()) {
@@ -57,14 +57,14 @@ QJsonObject ProjectData::migrateToCurrent(const QJsonObject &obj)
 {
     QJsonObject out = obj;
     const QJsonValue v = out.value("version");
-    // 版数が不正な値（非数値・負・小数・範囲外）のときは触らない（isValidJson が拒否する）。
+    // バージョンが不正な値（非数値・負・小数・範囲外）のときは触らない（isValidJson が拒否する）。
     if (!v.isUndefined() && !isValidVersionValue(v)) {
         return out;
     }
-    // 版 0（版数キー無しを含む）から順に 1 段ずつ現行版まで上げる。
+    // バージョン 0（バージョンキー無しを含む）から順に 1 段ずつ現行バージョンまで上げる。
     int version = v.toInt(0);
     while (version < kCurrentVersion) {
-        // 版 0 -> 1：版数キーの追加のみ。将来の移行はここへ段階的に足す。
+        // バージョン 0 -> 1：バージョンキーの追加のみ。将来の移行はここへ段階的に足す。
         ++version;
     }
     out["version"] = version;

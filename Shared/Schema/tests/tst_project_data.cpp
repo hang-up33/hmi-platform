@@ -80,7 +80,7 @@ private slots:
     void parseValidatedRejectsMalformedJson();
     void parseValidatedRejectsStructurallyInvalidJson();
 
-    // REQ-PRJ-007 / ACC-PRJ-004: 版数管理と旧版の自動移行
+    // REQ-PRJ-007 / ACC-PRJ-004: バージョン管理と旧バージョンの自動移行
     void toJsonWritesCurrentVersion();
     void migrateLegacyWithoutVersion();
     void parseValidatedMigratesLegacyKeepsContent();
@@ -371,7 +371,7 @@ void ProjectDataTest::parseValidatedRejectsStructurallyInvalidJson()
     QVERIFY(!ProjectData::parseValidated(bytes).has_value());
 }
 
-// ACC-PRJ-004: 書き出す JSON には現行の版数が入る。
+// ACC-PRJ-004: 書き出す JSON には現行のバージョンが入る。
 void ProjectDataTest::toJsonWritesCurrentVersion()
 {
     ProjectData src;
@@ -383,7 +383,7 @@ void ProjectDataTest::toJsonWritesCurrentVersion()
     QCOMPARE(obj.value("version").toInt(-1), ProjectData::kCurrentVersion);
 }
 
-// ACC-PRJ-004: 版数の無い旧 JSON（版 0）は移行後に現行版数を持つ。
+// ACC-PRJ-004: バージョンの無い旧 JSON（バージョン 0）は移行後に現行バージョンを持つ。
 void ProjectDataTest::migrateLegacyWithoutVersion()
 {
     QJsonObject legacy = validProjectJson();
@@ -393,11 +393,11 @@ void ProjectDataTest::migrateLegacyWithoutVersion()
     QCOMPARE(migrated.value("version").toInt(-1), ProjectData::kCurrentVersion);
     QCOMPARE(migrated.value("screens"), legacy.value("screens"));
 
-    // 現行版はそのまま変わらない。
+    // 現行バージョンはそのまま変わらない。
     QCOMPARE(ProjectData::migrateToCurrent(migrated), migrated);
 }
 
-// ACC-PRJ-004: 版数の無い旧 JSON を読み込んでも、内容が欠落せず開ける。
+// ACC-PRJ-004: バージョンの無い旧 JSON を読み込んでも、内容が欠落せず開ける。
 void ProjectDataTest::parseValidatedMigratesLegacyKeepsContent()
 {
     ProjectData src;
@@ -416,7 +416,7 @@ void ProjectDataTest::parseValidatedMigratesLegacyKeepsContent()
     QCOMPARE(parsed->toJson().value("version").toInt(-1), ProjectData::kCurrentVersion);
 }
 
-// ACC-PRJ-004: 数値でない版数・負の版数・現行より新しい版数は読込拒否する。
+// ACC-PRJ-004: 数値でないバージョン・負のバージョン・現行より新しいバージョンは読込拒否する。
 void ProjectDataTest::isValidJsonRejectsBadVersion()
 {
     QJsonObject obj = validProjectJson();
@@ -430,7 +430,7 @@ void ProjectDataTest::isValidJsonRejectsBadVersion()
     QVERIFY(ProjectData::isValidJson(obj));
 }
 
-// ACC-PRJ-004: 版 0 の明示は移行できる。小数・巨大値・新しすぎる版数は parseValidated でも拒否する。
+// ACC-PRJ-004: バージョン 0 の明示は移行できる。小数・巨大値・新しすぎるバージョンは parseValidated でも拒否する。
 void ProjectDataTest::parseValidatedHandlesVersionEdgeCases()
 {
     const auto parse = [](const QJsonValue &ver) {
