@@ -77,7 +77,7 @@ flowchart TD
 | REQ-PRJ-004 | 読込時に構造を検証し、不正な JSON を拒否する | P0 | 実装済 |
 | REQ-PRJ-005 | 追加項目が欠落した旧 JSON を、既定値で補って読める | P0 | 実装済 |
 | REQ-PRJ-006 | `screens[]` は複数画面を表現できる | P1 | 実装済（型のみ。UI は 08 番で扱う） |
-| REQ-PRJ-007 | 形式に版数を持たせ、旧版 JSON を自動移行できる | P1 | 未実装 |
+| REQ-PRJ-007 | 形式に版数を持たせ、旧版 JSON を自動移行できる | P1 | 実装済 |
 
 ## 10. 受入条件
 
@@ -86,7 +86,7 @@ flowchart TD
 | ACC-PRJ-001 | REQ-PRJ-003 | 全 Widget 種別・変数・接続を含む JSON が round-trip で一致する | Schema unit テスト |
 | ACC-PRJ-002 | REQ-PRJ-004 | 必須項目欠落・型違いの JSON が読込拒否される | Schema unit テスト |
 | ACC-PRJ-003 | REQ-PRJ-005 | `Docs/samples/` の旧サンプルが現行ビルドで開ける | unit テスト / 手動 |
-| ACC-PRJ-004 | REQ-PRJ-007 | 版数 N の JSON を現行版へ移行すると、内容が欠落せず開ける | unit テスト（実装時） |
+| ACC-PRJ-004 | REQ-PRJ-007 | 版数 N の JSON を現行版へ移行すると、内容が欠落せず開ける | Schema unit テスト（tst_project_data） |
 | ACC-PRJ-005 | REQ-PRJ-001, 002 | プロジェクトを 1 つの JSON ファイルへ保存でき、Widget / Screen / Project の型と JSON 入出力が `Shared/Schema` 以外に実装されていない | Schema unit テスト / ソース構成の確認 |
 | ACC-PRJ-006 | REQ-PRJ-006 | `screens[]` に複数画面を持つ JSON が round-trip で一致する（画面切替の UI は 08 番の対象） | Schema unit テスト |
 
@@ -94,7 +94,7 @@ flowchart TD
 
 | # | 内容 | 状態 |
 |---|---|---|
-| 1 | 版数フィールドの導入時期と、移行処理の置き場所 | 未決 |
+| 1 | 版数フィールドの導入時期と、移行処理の置き場所 | 解決済（版 1 を導入。移行は `ProjectData::migrateToCurrent`） |
 | 2 | `ProjectIo`（Editor）と `ProjectLoader`（Simulator）の共通部の扱い（共通部は `parseValidated` に集約済み。残りはアプリ別の戻り値契約） | 現状維持 |
 
 ## 12. 変更履歴

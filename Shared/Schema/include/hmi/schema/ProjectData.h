@@ -14,6 +14,10 @@
 namespace hmi::schema {
 
 struct ProjectData {
+    // REQ-PRJ-007: プロジェクト JSON の形式の版数。形式を互換性なく変えるときに上げ、
+    // 旧版は migrateToCurrent で現行版へ移す。版数キーの無い JSON は版 0 として扱う。
+    static constexpr int kCurrentVersion = 1;
+
     QString project;
     QList<ScreenData> screens;
 
@@ -31,7 +35,12 @@ struct ProjectData {
     // JSON が Project 形式として有効か（screens が配列で 1 件以上、各要素が
     // ScreenData として有効）を判定する。Editor / Simulator 側はこれが true の
     // ときだけ fromJson の結果を信頼できる。
+    // 版数キーがあるときは、0 以上かつ現行版以下の整数であることも要求する。
     static bool isValidJson(const QJsonObject &obj);
+
+    // 旧版の JSON を現行版へ移す（版数が現行以上なら変更しない）。版 0（版数キー無し）から
+    // 版 1 への移行は、版数キーを足すだけで内容は変わらない。
+    static QJsonObject migrateToCurrent(const QJsonObject &obj);
 
     // JSON バイト列を **検証付きで** パースする。JSON として不正、または Project 形式として
     // 無効（`isValidJson` が false）なら `std::nullopt` を返す。読込側（ProjectIo /
