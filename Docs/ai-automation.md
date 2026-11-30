@@ -94,7 +94,7 @@ Claude に許す操作は、ブランチの作成と commit、`task/` ブラン�
 - 定期実行は、リポジトリが 60 日間動かないと GitHub が自動で止める。止まったら Actions 画面で有効に戻す。
 - `claude-code-action` の許可リストは、初回に拒否されるコマンドが出るかもしれない。初回の手動実行のログを見て調整する。
 - Claude の認証方法（購読のトークンか API キーか）は、公式の資料の記載に沿っている。実際の動作は、初回の手動実行で確かめる。
-- 外部の action（`anthropics/claude-code-action`、`jurplel/install-qt-action`）は、版のタグで指定している。さらに固めるなら、commit の SHA で固定する。
+- 外部の action（`anthropics/claude-code-action`、`jurplel/install-qt-action`）は、バージョンのタグで指定している。さらに固めるなら、commit の SHA で固定する。
 
 ## 関連
 

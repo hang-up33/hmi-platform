@@ -58,7 +58,7 @@ hmi-platform/
 │   ├─ phase-status.md          [人]    現行  進捗の正本
 │   ├─ development-history.md   [人]    記録  タスク単位の開発経緯・PR・学び
 │   ├─ requirements/            [人+AI] 現行  関心別の要求仕様書 11 本（REQ/ACC 管理表）。索引は README.md
-│   ├─ requirements.md          [人]    現行  上記への案内（旧版は archive/requirements-legacy.md）
+│   ├─ requirements.md          [人]    現行  上記への案内（旧バージョンは archive/requirements-legacy.md）
 │   ├─ workflow.md              [人+AI] 現行  開発ルール・PR ワークフロー
 │   ├─ refactoring-plan.md      [人+AI] 現行  リファクタリング計画（一区切り。残りは保留）
 │   ├─ phase7-modbus-plan.md    [人+AI] 現行  Modbus（実機作業 MB-5/6 が未完のため現行）
@@ -121,7 +121,7 @@ hmi-platform/
 | ファイル | 行 | 注意点 |
 |---|---|---|
 | [Docs/development-history.md](Docs/development-history.md) | 496 | 時系列の開発経緯。「今どうなっているか」ではなく「どう作ってきたか」 |
-| [Docs/requirements/](Docs/requirements/README.md) | 11 本 | 関心別の要求仕様書。各書に REQ/ACC 表。旧版は [archive/requirements-legacy.md](Docs/archive/requirements-legacy.md)（実装状況が古い） |
+| [Docs/requirements/](Docs/requirements/README.md) | 11 本 | 関心別の要求仕様書。各書に REQ/ACC 表。旧バージョンは [archive/requirements-legacy.md](Docs/archive/requirements-legacy.md)（実装状況が古い） |
 | [Docs/archive/](Docs/archive/) | 20 本 | 完了フェーズの実装指示書。仕様書ではない |
 | [Docs/archive/qml-canvas-structure.md](Docs/archive/qml-canvas-structure.md) | 46 | **⚠️ 内容が実装と乖離**（Canvas.qml は現在 1,244 行） |
 
