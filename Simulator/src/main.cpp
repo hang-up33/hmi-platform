@@ -25,8 +25,8 @@
 #include <Spix/QtQmlBot.h>
 #endif
 
-/// `--version` を付けて起動すると、ルート CMake の project(VERSION) と同じ版数（例 1.0.0）を
-/// 「hmi_simulator <版数>」の形で標準出力に出して終わる。
+/// `--version` を付けて起動すると、ルート CMake の project(VERSION) と同じバージョン（例 1.0.0）を
+/// 「hmi_simulator <バージョン>」の形で標準出力に出して終わる。
 /// Runtime も同じソースからビルドするので、hmi_runtime にも同じことが当てはまる。
 int main(int argc, char *argv[])
 {

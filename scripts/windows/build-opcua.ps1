@@ -156,8 +156,8 @@ function RunStageB {
 
     # --- qtopcua ビルド・インストール ---
     # open62541 は qtopcua に同梱されているためシステム別ビルド不要。
-    # INPUT_open62541 を指定しない（既定）と同梱版が使われ、
-    # backend plugin (open62541_backend.dll) も同梱版でビルドされる。
+    # INPUT_open62541 を指定しない（既定）と同梱のバージョンが使われ、
+    # backend plugin (open62541_backend.dll) も同梱のバージョンでビルドされる。
     Write-Host ""
     Write-Host "  [2/3] qtopcua configure..."
     Invoke-NativeCommand "cmake configure qtopcua" {
