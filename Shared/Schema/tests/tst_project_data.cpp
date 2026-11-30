@@ -79,6 +79,13 @@ private slots:
     void parseValidatedAcceptsValidJson();
     void parseValidatedRejectsMalformedJson();
     void parseValidatedRejectsStructurallyInvalidJson();
+
+    // REQ-PRJ-007 / ACC-PRJ-004: バージョン管理と旧バージョンの自動移行
+    void toJsonWritesCurrentVersion();
+    void migrateLegacyWithoutVersion();
+    void parseValidatedMigratesLegacyKeepsContent();
+    void isValidJsonRejectsBadVersion();
+    void parseValidatedHandlesVersionEdgeCases();
 };
 
 void ProjectDataTest::roundTripWithMultipleScreens()
@@ -362,6 +369,82 @@ void ProjectDataTest::parseValidatedRejectsStructurallyInvalidJson()
     const QByteArray bytes = QByteArrayLiteral("{\"project\":\"X\"}");
 
     QVERIFY(!ProjectData::parseValidated(bytes).has_value());
+}
+
+// ACC-PRJ-004: 書き出す JSON には現行のバージョンが入る。
+void ProjectDataTest::toJsonWritesCurrentVersion()
+{
+    ProjectData src;
+    src.project = "V";
+    src.screens.append(makeScreen("Main"));
+
+    const QJsonObject obj = src.toJson();
+    QVERIFY(obj.contains("version"));
+    QCOMPARE(obj.value("version").toInt(-1), ProjectData::kCurrentVersion);
+}
+
+// ACC-PRJ-004: バージョンの無い旧 JSON（バージョン 0）は移行後に現行バージョンを持つ。
+void ProjectDataTest::migrateLegacyWithoutVersion()
+{
+    QJsonObject legacy = validProjectJson();
+    legacy.remove("version");
+
+    const QJsonObject migrated = ProjectData::migrateToCurrent(legacy);
+    QCOMPARE(migrated.value("version").toInt(-1), ProjectData::kCurrentVersion);
+    QCOMPARE(migrated.value("screens"), legacy.value("screens"));
+
+    // 現行バージョンはそのまま変わらない。
+    QCOMPARE(ProjectData::migrateToCurrent(migrated), migrated);
+}
+
+// ACC-PRJ-004: バージョンの無い旧 JSON を読み込んでも、内容が欠落せず開ける。
+void ProjectDataTest::parseValidatedMigratesLegacyKeepsContent()
+{
+    ProjectData src;
+    src.project = "Legacy";
+    src.screens.append(makeScreen("Main"));
+    src.screens.append(makeScreen("Sub"));
+    QJsonObject legacy = src.toJson();
+    legacy.remove("version");
+
+    const std::optional<ProjectData> parsed
+        = ProjectData::parseValidated(QJsonDocument(legacy).toJson());
+    QVERIFY(parsed.has_value());
+    QCOMPARE(parsed->project, src.project);
+    QCOMPARE(parsed->screens.size(), 2);
+    QCOMPARE(parsed->screens[1].name, QString("Sub"));
+    QCOMPARE(parsed->toJson().value("version").toInt(-1), ProjectData::kCurrentVersion);
+}
+
+// ACC-PRJ-004: 数値でないバージョン・負のバージョン・現行より新しいバージョンは読込拒否する。
+void ProjectDataTest::isValidJsonRejectsBadVersion()
+{
+    QJsonObject obj = validProjectJson();
+    obj["version"] = "1";
+    QVERIFY(!ProjectData::isValidJson(obj));
+    obj["version"] = -1;
+    QVERIFY(!ProjectData::isValidJson(obj));
+    obj["version"] = ProjectData::kCurrentVersion + 1;
+    QVERIFY(!ProjectData::isValidJson(obj));
+    obj["version"] = ProjectData::kCurrentVersion;
+    QVERIFY(ProjectData::isValidJson(obj));
+}
+
+// ACC-PRJ-004: バージョン 0 の明示は移行できる。小数・巨大値・新しすぎるバージョンは parseValidated でも拒否する。
+void ProjectDataTest::parseValidatedHandlesVersionEdgeCases()
+{
+    const auto parse = [](const QJsonValue &ver) {
+        QJsonObject obj = validProjectJson();
+        obj["version"] = ver;
+        return ProjectData::parseValidated(QJsonDocument(obj).toJson());
+    };
+    QVERIFY(parse(0).has_value());
+    QVERIFY(parse(ProjectData::kCurrentVersion).has_value());
+    QVERIFY(!parse(0.5).has_value());
+    QVERIFY(!parse(1.5).has_value());
+    QVERIFY(!parse(1e30).has_value());
+    QVERIFY(!parse(ProjectData::kCurrentVersion + 1).has_value());
+    QVERIFY(!parse(QStringLiteral("1")).has_value());
 }
 
 QTEST_APPLESS_MAIN(ProjectDataTest)

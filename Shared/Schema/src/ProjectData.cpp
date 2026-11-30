@@ -7,6 +7,8 @@
 #include <QJsonParseError>
 #include <QJsonValue>
 
+#include <cmath>
+
 namespace hmi::schema {
 
 using namespace hmi::schema::detail;
@@ -20,6 +22,7 @@ QJsonObject ProjectData::toJson() const
         arr.append(s.toJson());
     }
     QJsonObject obj;
+    obj["version"] = kCurrentVersion;
     obj["project"] = project;
     obj["screens"] = arr;
     putJsonArray(obj, "variables", variables);   // Task 39
@@ -38,8 +41,41 @@ ProjectData ProjectData::fromJson(const QJsonObject &obj)
     return p;
 }
 
+namespace {
+// バージョンとして有効か：0 以上、現行バージョン以下の整数（小数・巨大値は不可）。
+bool isValidVersionValue(const QJsonValue &v)
+{
+    if (!v.isDouble()) {
+        return false;
+    }
+    const double d = v.toDouble();
+    return d >= 0 && d <= ProjectData::kCurrentVersion && d == std::floor(d);
+}
+} // namespace
+
+QJsonObject ProjectData::migrateToCurrent(const QJsonObject &obj)
+{
+    QJsonObject out = obj;
+    const QJsonValue v = out.value("version");
+    // バージョンが不正な値（非数値・負・小数・範囲外）のときは触らない（isValidJson が拒否する）。
+    if (!v.isUndefined() && !isValidVersionValue(v)) {
+        return out;
+    }
+    // バージョン 0（バージョンキー無しを含む）から順に 1 段ずつ現行バージョンまで上げる。
+    int version = v.toInt(0);
+    while (version < kCurrentVersion) {
+        // バージョン 0 -> 1：バージョンキーの追加のみ。将来の移行はここへ段階的に足す。
+        ++version;
+    }
+    out["version"] = version;
+    return out;
+}
+
 bool ProjectData::isValidJson(const QJsonObject &obj)
 {
+    if (obj.contains("version") && !isValidVersionValue(obj.value("version"))) {
+        return false;
+    }
     if (!obj.value("screens").isArray()) {
         return false;
     }
@@ -66,7 +102,7 @@ std::optional<ProjectData> ProjectData::parseValidated(const QByteArray &json)
     if (parseErr.error != QJsonParseError::NoError || !doc.isObject()) {
         return std::nullopt;
     }
-    const QJsonObject root = doc.object();
+    const QJsonObject root = migrateToCurrent(doc.object());
     if (!isValidJson(root)) {
         return std::nullopt;
     }

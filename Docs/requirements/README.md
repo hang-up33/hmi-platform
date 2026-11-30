@@ -11,7 +11,7 @@ Atlas の要求仕様を、**関心（機能・目的）ごと** に分けた文
 |---|---|---|---|---|---|
 | 01 | [変数・バインディング・アクション](01-data-model.md) | 値の持ち方とつなぎ方 | REQ-DAT | 9 | 7 / 2 |
 | 02 | [Widget](02-widgets.md) | 画面部品の種類・見た目・操作 | REQ-WGT | 12 | 8 / 4 |
-| 03 | [プロジェクトファイル](03-project-format.md) | 保存形式・互換性・検証 | REQ-PRJ | 7 | 6 / 1 |
+| 03 | [プロジェクトファイル](03-project-format.md) | 保存形式・互換性・検証 | REQ-PRJ | 7 | 7 / 0 |
 | 04 | [Editor](04-editor.md) | 作画ツールの編集機能 | REQ-EDT | 12 | 8 / 4 |
 | 05 | [Simulator / Runtime](05-runtime-simulator.md) | 実行環境（PC・実機） | REQ-RUN | 9 | 6 / 3 |
 | 06 | [Modbus TCP](06-modbus.md) | Modbus 通信 | REQ-MBS | 11 | 7 / 4 |
@@ -19,7 +19,7 @@ Atlas の要求仕様を、**関心（機能・目的）ごと** に分けた文
 | 08 | [画面・ナビゲーション](08-navigation.md) | 複数画面・遷移 | REQ-NAV | 6 | 0 / 6 |
 | 09 | [アラーム・ロギング](09-alarm-logging.md) | 異常通知・履歴・記録 | REQ-ALM | 6 | 0 / 6 |
 | 10 | [リモート監視（VNC）](10-remote-monitoring.md) | 遠隔閲覧・操作 | REQ-RMT | 6 | 2 / 4 |
-| 11 | [品質・運用](11-quality-ops.md) | テスト・CI・性能・配備 | REQ-QOP | 10 | 5 / 5 |
+| 11 | [品質・運用](11-quality-ops.md) | テスト・CI・性能・配備 | REQ-QOP | 10 | 6 / 4 |
 
 ## 関心の分け方
 
