@@ -10,7 +10,7 @@ Atlas（hmi-platform）自体のコードは [MIT License](LICENSE) で公開し
 | Qt 6（Core / Gui / Qml / Quick、QML の QtQuick.Controls / Dialogs / Layouts / Window） | Editor / Simulator / Runtime | LGPL-3.0 または GPL-2.0 / GPL-3.0（または Qt の商用ライセンス） | https://www.qt.io/licensing/open-source-lgpl-obligations |
 | Qt Serial Bus / Qt Serial Port（と、そこから使う Qt Network） | Simulator / Runtime（Modbus TCP） | LGPL-3.0 または GPL-2.0（または商用） | https://doc.qt.io/qt-6/qtserialbus-index.html |
 | Qt OPC UA | Simulator / Runtime（OPC-UA。導入されている場合だけ使う） | LGPL-3.0 または GPL-2.0（または商用） | https://doc.qt.io/qt-6/qtopcua-index.html |
-| open62541 | Qt OPC UA のバックエンドとして間接的に使う。Qt OPC UA に同梱された版を使う場合は、Qt の attribution に載っているライセンスすべてが対象になる | MPL-2.0、CC0-1.0、CC-BY-SA-4.0、BSD-3-Clause、Apache-2.0、MIT | https://doc.qt.io/qt-6/qtopcua-attribution-open62541.html |
+| open62541 | Qt OPC UA のバックエンドとして間接的に使う。Qt OPC UA に同梱されたバージョンを使う場合は、Qt の attribution に載っているライセンスすべてが対象になる | MPL-2.0、CC0-1.0、CC-BY-SA-4.0、BSD-3-Clause、Apache-2.0、MIT | https://doc.qt.io/qt-6/qtopcua-attribution-open62541.html |
 | Spix v0.14 | E2E テスト用の接続口。`HMI_ENABLE_E2E=ON`（Windows MinGW 以外の既定）のとき Editor / Simulator にリンクされる | MIT | https://github.com/faaxm/spix |
 | AnyRPC | Spix が使う通信ライブラリ。Spix と一緒にリンクされる | MIT | https://github.com/sgieseking/anyrpc |
 

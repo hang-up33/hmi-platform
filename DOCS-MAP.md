@@ -58,13 +58,14 @@ hmi-platform/
 │   ├─ phase-status.md          [人]    現行  進捗の正本
 │   ├─ development-history.md   [人]    記録  タスク単位の開発経緯・PR・学び
 │   ├─ requirements/            [人+AI] 現行  関心別の要求仕様書 11 本（REQ/ACC 管理表）。索引は README.md
-│   ├─ requirements.md          [人]    現行  上記への案内（旧版は archive/requirements-legacy.md）
+│   ├─ requirements.md          [人]    現行  上記への案内（旧バージョンは archive/requirements-legacy.md）
 │   ├─ workflow.md              [人+AI] 現行  開発ルール・PR ワークフロー
 │   ├─ refactoring-plan.md      [人+AI] 現行  リファクタリング計画（一区切り。残りは保留）
 │   ├─ phase7-modbus-plan.md    [人+AI] 現行  Modbus（実機作業 MB-5/6 が未完のため現行）
 │   ├─ claude-web-dev.md        [人+AI] 現行  Claude on the Web での開発環境手順
 │   ├─ ai-automation.md         [人+AI] 現行  AI 自動開発（進捗レポート・夜間実装）の仕組みと初期設定
 │   ├─ nightly-queue.md         [人+AI] 現行  夜間実装が実装してよい要件番号の一覧（載せることが承認）
+│   ├─ glossary.md              [人+AI] 現行  用語集（業界で通じる言葉の一覧と、避ける言い方）
 │   ├─ id-index.md              [人+AI] 現行  タスク・要件の番号（Task / MB / RF / REQ など）の索引
 │   │
 │   ├─ agents/                  [AI]    現行  エージェント専用の設定・ガイド
@@ -79,7 +80,7 @@ hmi-platform/
 │   └─ screenshots/             [人]    現行  README 掲載画像・動作証跡（47 件）
 │
 ├─ .claude/                     [AI]    ── ほぼ全部が Claude Code の動作設定。人間は読まなくてよい
-│   ├─ rules/*.md  (26)                 常時読み込まれる規約・環境メモ・ユーザーの好み
+│   ├─ rules/*.md  (27)                 常時読み込まれる規約・環境メモ・ユーザーの好み
 │   ├─ skills/*/SKILL.md (10)           手順書（ビルド / PR / E2E / スクショ 等）
 │   ├─ agents/*.md (2)                  サブエージェント定義
 │   ├─ commands/*.md (1)                スラッシュコマンド定義
@@ -108,6 +109,7 @@ hmi-platform/
 | [Docs/claude-web-dev.md](Docs/claude-web-dev.md) | 102 | Claude on the Web での開発セットアップ |
 | [Docs/ai-automation.md](Docs/ai-automation.md) | 101 | AI 自動開発（進捗レポート・夜間実装）の仕組みと初期設定 |
 | [Docs/nightly-queue.md](Docs/nightly-queue.md) | 10 | 夜間実装が実装してよい要件番号の一覧 |
+| [Docs/glossary.md](Docs/glossary.md) | 33 | 用語集（業界で通じる言葉の一覧と、避ける言い方） |
 | [Docs/id-index.md](Docs/id-index.md) | 52 | タスク・要件の番号の索引 |
 | [Docs/phase7-modbus-plan.md](Docs/phase7-modbus-plan.md) | 153 | Modbus TCP。MB-5/6（実機）が未完 |
 | [scripts/acceptance/README.md](scripts/acceptance/README.md) | 56 | 録画付き受け入れ試験の実行方法と出力 |
@@ -119,7 +121,7 @@ hmi-platform/
 | ファイル | 行 | 注意点 |
 |---|---|---|
 | [Docs/development-history.md](Docs/development-history.md) | 496 | 時系列の開発経緯。「今どうなっているか」ではなく「どう作ってきたか」 |
-| [Docs/requirements/](Docs/requirements/README.md) | 11 本 | 関心別の要求仕様書。各書に REQ/ACC 表。旧版は [archive/requirements-legacy.md](Docs/archive/requirements-legacy.md)（実装状況が古い） |
+| [Docs/requirements/](Docs/requirements/README.md) | 11 本 | 関心別の要求仕様書。各書に REQ/ACC 表。旧バージョンは [archive/requirements-legacy.md](Docs/archive/requirements-legacy.md)（実装状況が古い） |
 | [Docs/archive/](Docs/archive/) | 20 本 | 完了フェーズの実装指示書。仕様書ではない |
 | [Docs/archive/qml-canvas-structure.md](Docs/archive/qml-canvas-structure.md) | 46 | **⚠️ 内容が実装と乖離**（Canvas.qml は現在 1,244 行） |
 
@@ -130,7 +132,7 @@ hmi-platform/
 | [CLAUDE.md](CLAUDE.md) | 1 | Claude Code への作業指針。冒頭に「Claude Code への指針です」と明記 |
 | [AGENTS.md](AGENTS.md) | 1 | ChatGPT Codex への作業指針 |
 | [Docs/agents/](Docs/agents/) | 3 | レビュー作法・ドメイン資料の指定・課題管理の代替 |
-| `.claude/rules/*.md` | 26 | 常時読み込まれる規約。環境固有の罠、ユーザーの応答スタイルの好みなど |
+| `.claude/rules/*.md` | 27 | 常時読み込まれる規約。環境固有の罠、ユーザーの応答スタイルの好みなど |
 | `.claude/skills/*/SKILL.md` | 10 | エージェントが実行する手順書 |
 | `.claude/agents/*.md` | 2 | サブエージェント定義 |
 | `.claude/commands/*.md` | 1 | スラッシュコマンド定義 |

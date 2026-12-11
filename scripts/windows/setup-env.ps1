@@ -31,4 +31,4 @@ Write-Host "MinGW: $mingwBin"
 Write-Host "Ninja: $ninjaBin"
 Write-Host "CMake: $cmakeBin"
 Write-Host ''
-Write-Host 'OK. これで cmake / ninja / qmake / gcc が Qt 付属版を指す。'
+Write-Host 'OK. これで cmake / ninja / qmake / gcc が Qt 付属のものを指す。'
