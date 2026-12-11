@@ -18,13 +18,18 @@ flowchart LR
 | 名前 | 時刻（日本時間） | 内容 | ファイル |
 |---|---|---|---|
 | 進捗レポート | 平日（月〜金）8:47 | 直近のマージ・CI 失敗・開いている PR を集めて投稿する。月曜は週末を含む 72 時間。AI は使わない | `.github/workflows/atlas-daily-report.yml` |
-| 夜間実装 | 平日（月〜金）の早朝 3:17 | 一覧から選んだ要件を 1 つ実装して PR を作り、レビュアーが PR にコメントし、結果を投稿する | `.github/workflows/atlas-nightly-implement.yml` |
+| 夜間実装 | 平日（月〜金）の早朝 3:17 | 承認された要件を 1 つ実装して PR を作り、レビュアーが PR にコメントし、結果を投稿する | `.github/workflows/atlas-nightly-implement.yml` |
 
 どちらも、手動実行（Actions 画面の「Run workflow」）で試せる。
 
 ## 夜間実装の対象を決める
 
-夜間実装は、[nightly-queue.md](nightly-queue.md) に並べた要件番号だけを実装する。一覧に載せることが、着手の承認になる。あなたの作業は、一覧に番号を足すだけ。
+夜間実装は、承認された要件だけを実装する。承認の方法は 2 つある。
+
+- [nightly-queue.md](nightly-queue.md) に要件番号を足す。
+- Slack の提案のスレッドに「進める」と返信する（[下の節](#slack-の返信で承認する)）。
+
+Slack で承認された番号は、一覧の番号より先に選ぶ。
 
 選び方は次のとおり。
 
@@ -50,8 +55,27 @@ flowchart LR
 
 - 付くのは、進捗レポートで直近のマージが 0 件のとき（24 時間。月曜は 72 時間）。夜間に「今夜は実装しない」と投稿するときも付く。
 - 候補は、要求仕様書で「未実装」の要件。実機が必要なもの、ほかの要件と一緒に実装するもの（状態欄に「同一」「連動」「維持」がある）、`nightly-queue.md` にあるものは除く。
-- 気に入った提案は、[nightly-queue.md](nightly-queue.md) に番号を足す。夜間に実装される。
 - 選ぶ処理は `scripts/ci/suggest-next.py`。環境変数 `SUGGEST_SEED` を指定すると、選ぶ結果が固定される。
+
+## Slack の返信で承認する
+
+気に入った提案は、その投稿のスレッドに「進める」と返信する。その夜、夜間実装が読み取って、実装する。
+
+- 夜間実装は、直近 5 日間のボットの提案を読み、スレッドに承認者の返信があるか調べる。
+- 承認として扱う返信は、「進める」「進めて」「進めます」「OK」「はい」「お願いします」「やって」。返信の全体がその語だけのときに限る。末尾の「。」と「！」は付けてよい。
+- 承認者の返信が複数あるときは、最後の 1 件で決める。あとから「やめる」など別の返信をすれば、取り消せる。
+- 承認できるのは、変数 `SLACK_APPROVER_ID` に入れた 1 人だけ。ほかの人の返信は無視する。
+- 承認された番号は、`nightly-queue.md` の番号より先に選ぶ。「未実装」でない番号や、PR がある番号は、これまでと同じ判定でスキップする。
+- 読み取るのは、自分のボットが投稿した提案だけ。別のボットや Webhook の投稿は無視する。
+- 読み取りに失敗しても、夜間実装は止めない。`nightly-queue.md` の番号だけで続ける。失敗の理由は、Actions のログに警告として出る。
+- Slack のトークンを持つのは、guard ステップだけ。このステップは main のコードしか動かさず、Claude が動くステップにはトークンを渡さない。
+- 読み取る処理は `scripts/ci/slack-approved.py`。
+
+必要な設定は次の 3 つ（設定の表にも載せている）。
+
+1. Slack アプリの権限に `channels:history` を足し、「Reinstall to Workspace」を押す（非公開チャンネルなら `groups:history`）。
+2. 自分の Slack メンバー ID を調べる。プロフィールの「⋮」から「メンバー ID をコピー」を選ぶ。`U` で始まる文字列。
+3. リポジトリの Variables に `SLACK_APPROVER_ID` を作り、その ID を入れる。
 
 ## 最初に必要な設定
 
@@ -59,8 +83,9 @@ flowchart LR
 
 | 場所 | 項目 | 値 |
 |---|---|---|
-| Settings → Secrets and variables → Actions → Secrets | `SLACK_BOT_TOKEN` | Slack アプリの Bot トークン（`xoxb-` で始まる）。権限（スコープ）は `chat:write`（スクリーンショットを付けるなら `files:write` も） |
+| Settings → Secrets and variables → Actions → Secrets | `SLACK_BOT_TOKEN` | Slack アプリの Bot トークン（`xoxb-` で始まる）。権限（スコープ）は `chat:write`。スクリーンショットを付けるなら `files:write`、返信による承認を使うなら `channels:history`（非公開チャンネルは `groups:history`）も |
 | 同 → Variables | `SLACK_CHANNEL_ID` | 投稿先の Slack チャンネル ID |
+| 同 → Variables | `SLACK_APPROVER_ID` | 任意。Slack の返信で承認できる人のメンバー ID（`U` で始まる）。空なら、返信による承認は使わない |
 | 同 → Variables | `ATLAS_NIGHTLY_TASK` | 任意。一覧より優先する対象の番号。普段は空にしておく |
 | 同 → Secrets | `CLAUDE_CODE_OAUTH_TOKEN` | `claude setup-token` で発行したトークン。夜間実装だけが使う |
 | Settings → Actions → General | Workflow permissions | 「Read and write permissions」と「Allow GitHub Actions to create and approve pull requests」を有効にする |
