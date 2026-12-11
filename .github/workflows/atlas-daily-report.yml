@@ -60,10 +60,8 @@ jobs:
 
           open_count="$(gh pr list --state open --json number --limit 100 | jq 'length')"
 
-          # 次のタスクは、進捗の正本の「現在のフェーズ」にある最初の進捗ステータス行を使う。
-          next_line="$( (grep -m1 '進捗ステータス' Docs/phase-status.md || true) \
-            | sed -e 's/^- \*\*進捗ステータス\*\*: *//' \
-            | python3 -c 'import sys; print(sys.stdin.read().strip()[:70])')"
+          # 現在地は、進捗の正本の「現在のフェーズ」の最初の文を使う。
+          next_line="$(python3 -I scripts/ci/current-phase.py || true)"
           [ -n "$next_line" ] || next_line="未記録（Docs/phase-status.md を参照）"
 
           {
@@ -73,6 +71,13 @@ jobs:
             echo "未決: 開いている PR は ${open_count} 件"
             echo "現在地: ${next_line}"
           } > "${RUNNER_TEMP}/report.txt"
+          # 直近にマージがなかったときは、報告が「動きなし」だけにならないように、次に進める提案を足す。
+          if [ "${merged_count}" -eq 0 ]; then
+            suggestion="$(python3 scripts/ci/suggest-next.py || true)"
+            if [ -n "${suggestion}" ]; then
+              printf '%s\n' "${suggestion}" >> "${RUNNER_TEMP}/report.txt"
+            fi
+          fi
           # Slack の特殊記法（<!channel> など）が効かないように、記号を置き換える。
           sed -i -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' "${RUNNER_TEMP}/report.txt"
           cat "${RUNNER_TEMP}/report.txt"
