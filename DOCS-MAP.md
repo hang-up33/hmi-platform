@@ -64,7 +64,7 @@ hmi-platform/
 │   ├─ phase7-modbus-plan.md    [人+AI] 現行  Modbus（実機作業 MB-5/6 が未完のため現行）
 │   ├─ claude-web-dev.md        [人+AI] 現行  Claude on the Web での開発環境手順
 │   ├─ ai-automation.md         [人+AI] 現行  AI 自動開発（進捗レポート・夜間実装）の仕組みと初期設定
-│   ├─ nightly-queue.md         [人+AI] 現行  夜間実装が実装してよい要件番号の一覧（載せることが承認）
+│   ├─ nightly-queue.md         [人+AI] 現行  夜間実装が実装してよい要件番号の一覧（載せることが承認の 1 つ）
 │   ├─ glossary.md              [人+AI] 現行  用語集（業界で通じる言葉の一覧と、避ける言い方）
 │   ├─ id-index.md              [人+AI] 現行  タスク・要件の番号（Task / MB / RF / REQ など）の索引
 │   │
@@ -107,9 +107,9 @@ hmi-platform/
 | [Docs/workflow.md](Docs/workflow.md) | 56 | ブランチ規約・PR・レビュー・完了基準 |
 | [Docs/refactoring-plan.md](Docs/refactoring-plan.md) | 80 | リファクタリング計画と進捗表（一区切り。残りは保留） |
 | [Docs/claude-web-dev.md](Docs/claude-web-dev.md) | 102 | Claude on the Web での開発セットアップ |
-| [Docs/ai-automation.md](Docs/ai-automation.md) | 126 | AI 自動開発（進捗レポート・夜間実装）の仕組みと初期設定 |
+| [Docs/ai-automation.md](Docs/ai-automation.md) | 135 | AI 自動開発（進捗レポート・夜間実装）の仕組みと初期設定 |
 | [Docs/nightly-queue.md](Docs/nightly-queue.md) | 10 | 夜間実装が実装してよい要件番号の一覧 |
-| [Docs/glossary.md](Docs/glossary.md) | 33 | 用語集（業界で通じる言葉の一覧と、避ける言い方） |
+| [Docs/glossary.md](Docs/glossary.md) | 36 | 用語集（業界で通じる言葉の一覧と、避ける言い方） |
 | [Docs/id-index.md](Docs/id-index.md) | 52 | タスク・要件の番号の索引 |
 | [Docs/phase7-modbus-plan.md](Docs/phase7-modbus-plan.md) | 153 | Modbus TCP。MB-5/6（実機）が未完 |
 | [scripts/acceptance/README.md](scripts/acceptance/README.md) | 56 | 録画付き受け入れ試験の実行方法と出力 |
