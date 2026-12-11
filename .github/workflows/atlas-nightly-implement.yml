@@ -324,6 +324,13 @@ jobs:
           else
             body="実装: 要約が作られなかった。失敗または時間切れの可能性がある。"
           fi
+          # 実装しなかった日は、通知が「実装しない」だけにならないように、次に進める提案を足す。
+          if [[ "${body}" == "実装: 今夜は実装しない"* ]]; then
+            suggestion="$(python3 scripts/ci/suggest-next.py || true)"
+            if [ -n "${suggestion}" ]; then
+              body="${body}"$'\n'"${suggestion}"
+            fi
+          fi
           # Slack の特殊記法（<!channel> など）が効かないように、記号を置き換える。
           body="$(printf '%s' "${body}" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g')"
           printf '*Atlas 夜間実装（%s）*\n%s\n実行ログ: %s\n' "$(TZ=Asia/Tokyo date +%m/%d)" "${body}" "${RUN_URL}" > "${RUNNER_TEMP}/slack-body.txt"
