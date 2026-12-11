@@ -19,7 +19,9 @@ import sys
 ROW = re.compile(r"^\|\s*(REQ-[A-Z]+-\d+)\s*\|(.*)$")
 MAX_TEXT = 56
 # 実機や、ボードへの配備が要る要件は、夜間の自動実装に向かないので、提案しない。
-HARDWARE_WORDS = ("実機", "クロスビルド", "image")
+HARDWARE_WORDS = ("実機", "クロスビルド", "ブート", "image に")
+# 状態欄にこの語がある要件は、ほかの要件と一緒に実装するものなので、単独では提案しない。
+LINKED_WORDS = ("同一", "連動", "維持")
 
 
 def queued_ids(path):
@@ -49,7 +51,7 @@ def candidates(req_dir, queue_path):
                 if len(cols) < 3:
                     continue
                 text, priority, status = cols[0], cols[1], cols[2]
-                if "未実装" not in status or "同一" in status:
+                if "未実装" not in status or any(w in status for w in LINKED_WORDS):
                     continue
                 if any(w in text for w in HARDWARE_WORDS) or req_id in excluded:
                     continue
@@ -59,6 +61,7 @@ def candidates(req_dir, queue_path):
 
 def shorten(text):
     text = re.sub(r"`([^`]*)`", r"\1", text)
+    text = re.sub(r"[*_~]", "", text)
     return text if len(text) <= MAX_TEXT else text[: MAX_TEXT - 1] + "…"
 
 
