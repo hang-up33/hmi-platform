@@ -75,7 +75,7 @@ def main():
     rng = random.Random(seed) if seed else random.Random()
     req_id, text, priority = rng.choice(items)
     print(f"提案: {req_id}「{shorten(text)}」（優先度 {priority}）を、次に進めますか？"
-          f" 進める場合は、Docs/nightly-queue.md に番号を足すと、夜間に実装します。")
+          f" 進める場合は、この投稿のスレッドに「進める」と返信してください。夜間に実装します。")
     return 0
 
 
