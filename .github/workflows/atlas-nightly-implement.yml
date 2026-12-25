@@ -34,10 +34,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      # 今夜の対象を決める。Docs/nightly-queue.md の上から順に、次の条件を満たす最初の要件番号を選ぶ。
+      # 今夜の対象を決める。Slack で承認された番号、Docs/nightly-queue.md の番号の順に、次の条件を満たす最初の要件番号を選ぶ。
       #   - 要求仕様書の該当行が「未実装」である
       #   - その番号の PR（ブランチ task/<番号>-）が、開いていない。マージされずにクローズされた PR も、ないこと（変数で直接指定したときは、この判定を行わない）
       # PR の数や照合には、自分のリポジトリのブランチだけを使う（fork の PR は数えない）。
+      # 一覧のほかに、Slack の提案のスレッドで承認者が「進める」と返信した番号も対象にする（先に選ぶ）。
       # 変数 ATLAS_NIGHTLY_TASK が空でなければ、一覧より優先して、その番号だけを対象にする。
       # 次の場合は、実装せずに終える（Qt の導入も省く）。
       #   - 対象が見つからない（一覧が空、またはすべて実装済み・進行中）
@@ -47,6 +48,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           OVERRIDE: ${{ vars.ATLAS_NIGHTLY_TASK }}
+          # Slack の返信で承認された番号を読む。変数が空なら、この機能は使わない。
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL_ID: ${{ vars.SLACK_CHANNEL_ID }}
+          SLACK_APPROVER_ID: ${{ vars.SLACK_APPROVER_ID }}
         run: |
           set -euo pipefail
           summary="${GITHUB_WORKSPACE}/.atlas-summary.txt"
@@ -66,7 +71,10 @@ jobs:
           if [ -n "${OVERRIDE}" ]; then
             candidates="${OVERRIDE}"
           else
-            candidates="$( (grep -oE '^- (REQ-[A-Z]+-[0-9]+)' Docs/nightly-queue.md || true) | sed 's/^- //')"
+            # Slack で承認された番号を先に、そのあとに一覧の番号を並べる。
+            approved="$(python3 -I scripts/ci/slack-approved.py || true)"
+            queued="$( (grep -oE '^- (REQ-[A-Z]+-[0-9]+)' Docs/nightly-queue.md || true) | sed 's/^- //')"
+            candidates="${approved}"$'\n'"${queued}"
           fi
           task=""
           req_files=(Docs/requirements/*.md)
